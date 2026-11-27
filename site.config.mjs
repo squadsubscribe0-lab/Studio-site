@@ -99,11 +99,35 @@ export default {
   //        <image>-{640,960,1280}.{avif,webp} — `npm run images` creates them.
   games: [
     {
+      slug: 'ink-brick-ronin',
+      title: 'Ink Brick Ronin',
+      tags: ['Action', 'Hack and Slash', 'Arcade'],
+      status: 'development',
+      featured: true,
+      image: 'assets/img/games/ink-brick-ronin',
+      imageAlt:
+        'Ink Brick Ronin key art: a blocky ronin with a katana in front of a red sun and ink-wash mountains',
+      description:
+        'Fast, flashy ink-wash combat: slice through waves of blocky enemies with anime-style heroes, combos and ink VFX.',
+      about: [
+        'Ink Brick Ronin is a fast action game set in an ink-wash Japan. Blocky, Roblox-style warriors fight wave after wave of enemies, and every hit splashes anime-coloured ink across the screen.',
+        'It is built for quick, satisfying sessions in the browser: chain your combos, clear the wave, earn the KO and go again. The game is still being expanded with new heroes, enemies and polish.',
+      ],
+      features: [
+        'Ink-wash art style with anime-coloured hit VFX',
+        'Heroes with their own combos, effects and sounds',
+        'Wave-based combat with a Japanese-style KO after every wave',
+        'Runs instantly in the browser on desktop and mobile',
+      ],
+      platforms: ['Web'],
+      engine: 'HTML5',
+      links: { play: '', googlePlay: '' },
+    },
+    {
       slug: 'tiny-dungeon-keeper',
       title: 'Tiny Dungeon Keeper',
       tags: ['Strategy', 'Tower Defense', 'Casual'],
       status: 'development',
-      featured: true,
       image: 'assets/img/games/tiny-dungeon-keeper',
       imageAlt:
         'Tiny Dungeon Keeper gameplay: a crowd of tiny heroes runs at spike balls and a fire cannon while the green monster laughs on top of his castle',
