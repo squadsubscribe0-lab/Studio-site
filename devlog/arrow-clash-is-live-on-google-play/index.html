@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arrow Clash Is Live on Google Play — Devlog | Loopkind</title>
+<meta name="description" content="My first Android game is out. Here’s how an arrow puzzle and an army battler turned into one game — and what it took to get through Google Play’s release process.">
+<link rel="canonical" href="https://squadsubscribe0-lab.github.io/Studio-site/devlog/arrow-clash-is-live-on-google-play/">
+<meta name="theme-color" content="#05070d">
+<meta name="color-scheme" content="dark light">
+<meta name="author" content="Loopkind">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Loopkind">
+<meta property="og:title" content="Arrow Clash Is Live on Google Play — Devlog | Loopkind">
+<meta property="og:description" content="My first Android game is out. Here’s how an arrow puzzle and an army battler turned into one game — and what it took to get through Google Play’s release process.">
+<meta property="og:url" content="https://squadsubscribe0-lab.github.io/Studio-site/devlog/arrow-clash-is-live-on-google-play/">
+<meta property="og:image" content="https://squadsubscribe0-lab.github.io/Studio-site/assets/img/games/arrow-clash-1280.webp">
+<meta property="og:image:alt" content="Loopkind — Solo Indie Game Developer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/main.css?v=51c67b41">
+<script>(function(d){d.classList.replace('no-js','js');var t;try{t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme',t==='light'||t==='dark'?t:'dark');if(innerWidth>=760&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('split-hero')})(document.documentElement)</script>
+<script src="../../assets/vendor/gsap.min.js?v=9396f256" defer></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js?v=05ca5ad8" defer></script>
+<script src="../../assets/vendor/SplitText.min.js?v=6c4c7716" defer></script>
+<script src="../../assets/vendor/lenis.min.js?v=b5cf15f0" defer></script>
+<script src="../../assets/js/main.js?v=1ff2680e" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Arrow Clash Is Live on Google Play","description":"My first Android game is out. Here’s how an arrow puzzle and an army battler turned into one game — and what it took to get through Google Play’s release process.","datePublished":"2026-11-21","image":"https://squadsubscribe0-lab.github.io/Studio-site/assets/img/games/arrow-clash-1280.webp","url":"https://squadsubscribe0-lab.github.io/Studio-site/devlog/arrow-clash-is-live-on-google-play/","author":{"@id":"https://squadsubscribe0-lab.github.io/Studio-site/#person","@type":"Person","name":"Loopkind"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://squadsubscribe0-lab.github.io/Studio-site/"},{"@type":"ListItem","position":2,"name":"Devlog","item":"https://squadsubscribe0-lab.github.io/Studio-site/devlog/"},{"@type":"ListItem","position":3,"name":"Arrow Clash Is Live on Google Play","item":"https://squadsubscribe0-lab.github.io/Studio-site/devlog/arrow-clash-is-live-on-google-play/"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+<header class="site-header" data-header>
+  <nav class="nav container" aria-label="Primary">
+    <a class="brand" href="../../">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7.2 8.2c-2.1 0-3.7 1.7-3.7 3.8s1.6 3.8 3.7 3.8c3.3 0 6.3-7.6 9.6-7.6 2.1 0 3.7 1.7 3.7 3.8s-1.6 3.8-3.7 3.8c-3.3 0-6.3-7.6-9.6-7.6z"/></svg></span>
+      <span class="brand__name">Loopkind</span>
+    </a>
+    <div class="nav__menu" id="nav-menu" data-menu>
+      <ul class="nav__links">
+        <li><a href="../../" data-nav="top">Home</a></li>
+        <li><a href="../../#games" data-nav="games">Games</a></li>
+        <li><a href="../../#about" data-nav="about">About</a></li>
+        <li><a href="../../#devlog" data-nav="devlog">Devlog</a></li>
+        <li><a href="../../#contact" data-nav="contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--primary btn--sm nav__cta" href="../../#contact">Let’s talk</a>
+    </div>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to day mode" title="Switch theme">
+      <span class="theme-toggle__track" aria-hidden="true">
+        <span class="theme-toggle__thumb">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        </span>
+      </span>
+    </button>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-menu-toggle>
+      <span class="visually-hidden">Menu</span><span class="nav__bars" aria-hidden="true"></span>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="post">
+  <section class="page-hero">
+  <div class="page-hero__bg" aria-hidden="true"></div>
+  <div class="container">
+    <a class="back-link" href="../../devlog/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>All posts</span></a>
+    <p class="eyebrow"><time datetime="2026-11-21">21 Nov 2026</time> · Devlog</p>
+    <h1>Arrow Clash Is Live on Google Play</h1>
+    <p class="page-hero__lead">My first Android game is out. Here’s how an arrow puzzle and an army battler turned into one game — and what it took to get through Google Play’s release process.</p>
+  </div>
+</section>
+  <div class="container container--narrow">
+    <figure class="post__cover reveal"><picture><source type="image/avif" srcset="../../assets/img/games/arrow-clash-640.avif 640w, ../../assets/img/games/arrow-clash-960.avif 960w, ../../assets/img/games/arrow-clash-1280.avif 1280w" sizes="(min-width: 860px) 800px, 100vw"><source type="image/webp" srcset="../../assets/img/games/arrow-clash-640.webp 640w, ../../assets/img/games/arrow-clash-960.webp 960w, ../../assets/img/games/arrow-clash-1280.webp 1280w" sizes="(min-width: 860px) 800px, 100vw"><img src="../../assets/img/games/arrow-clash-960.webp" alt="" width="1280" height="800" fetchpriority="high" decoding="async"></picture></figure>
+    <div class="prose reveal">
+      <p>Arrow Clash is now live on Google Play. It is my first game released on a mobile store, and getting it there taught me more than any tutorial could.</p>
+      <h2>Two ideas, one loop</h2>
+      <p>The game started as a mash-up. Arrow-maze puzzles are satisfying to solve, and lane battlers are satisfying to watch — so I joined them. Every arrow you free from the board becomes a soldier (a shield, a sword or an archer), and once the board is clear your army marches on the enemy castle.</p>
+      <p>The puzzle is the hook you see in the first few seconds. The bosses, kingdoms and heroes are there to give players a reason to come back.</p>
+      <h2>Getting through Google Play</h2>
+      <ul><li>Ran a 14-day closed test with more than 12 testers, as Google Play now requires for new developer accounts</li><li>Shipped several builds to the closed track while fixing feedback from testers</li><li>Applied for and received production access, then published under Imagine World Studios</li><li>Made short video ad creatives to test how the game performs with real players</li></ul>
+      <h2>What’s next</h2>
+      <p>Now the real work starts: watching how players move through the first levels, tuning the difficulty and adding more battle environments. If you try it, I’d love to hear what you think.</p>
+    </div>
+    <nav class="post-nav" aria-label="More posts">
+      <a class="post-nav__link glass" href="../../devlog/building-ink-brick-ronin/"><span>Previous</span><strong>Building Ink Brick Ronin</strong></a>
+      <span></span>
+    </nav>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a class="brand" href="../../">
+        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7.2 8.2c-2.1 0-3.7 1.7-3.7 3.8s1.6 3.8 3.7 3.8c3.3 0 6.3-7.6 9.6-7.6 2.1 0 3.7 1.7 3.7 3.8s-1.6 3.8-3.7 3.8c-3.3 0-6.3-7.6-9.6-7.6z"/></svg></span>
+        <span class="brand__name">Loopkind</span>
+      </a>
+      <p class="footer__tagline">Better games. Brighter days.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <ul><li><a href="../../">Home</a></li><li><a href="../../#games">Games</a></li><li><a href="../../#about">About</a></li><li><a href="../../#devlog">Devlog</a></li><li><a href="../../#contact">Contact</a></li></ul>
+    </nav>
+    
+  </div>
+  <div class="container footer__legal">
+    <p>© 2026 Loopkind. All rights reserved.</p>
+    <p>A one-person indie game studio.</p>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top" data-to-top>
+  <svg class="to-top__ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script>document.body.classList.add('is-loaded')</script>
+</body>
+</html>

@@ -272,6 +272,102 @@ export default {
   // { h: 'Heading' } and { list: ['item', 'item'] }.
   devlog: [
     {
+      slug: 'arrow-clash-is-live-on-google-play',
+      date: '2026-11-21',
+      title: 'Arrow Clash Is Live on Google Play',
+      thumbnail: 'assets/img/games/arrow-clash',
+      excerpt:
+        'My first Android game is out. Here’s how an arrow puzzle and an army battler turned into one game — and what it took to get through Google Play’s release process.',
+      body: [
+        'Arrow Clash is now live on Google Play. It is my first game released on a mobile store, and getting it there taught me more than any tutorial could.',
+        { h: 'Two ideas, one loop' },
+        'The game started as a mash-up. Arrow-maze puzzles are satisfying to solve, and lane battlers are satisfying to watch — so I joined them. Every arrow you free from the board becomes a soldier (a shield, a sword or an archer), and once the board is clear your army marches on the enemy castle.',
+        'The puzzle is the hook you see in the first few seconds. The bosses, kingdoms and heroes are there to give players a reason to come back.',
+        { h: 'Getting through Google Play' },
+        {
+          list: [
+            'Ran a 14-day closed test with more than 12 testers, as Google Play now requires for new developer accounts',
+            'Shipped several builds to the closed track while fixing feedback from testers',
+            'Applied for and received production access, then published under Imagine World Studios',
+            'Made short video ad creatives to test how the game performs with real players',
+          ],
+        },
+        { h: 'What’s next' },
+        'Now the real work starts: watching how players move through the first levels, tuning the difficulty and adding more battle environments. If you try it, I’d love to hear what you think.',
+      ],
+    },
+    {
+      slug: 'building-ink-brick-ronin',
+      date: '2026-11-10',
+      title: 'Building Ink Brick Ronin',
+      thumbnail: 'assets/img/games/ink-brick-ronin',
+      excerpt:
+        'Ink-wash art, anime-coloured hit effects and blocky ronin: the ideas behind my fast action game for the browser.',
+      body: [
+        'Ink Brick Ronin is a fast action game where blocky, Roblox-style warriors fight wave after wave of enemies in an ink-wash version of Japan.',
+        { h: 'Why ink and bricks?' },
+        'Ink-wash action games look beautiful, but they all tend to look the same. Mixing that style with chunky, brick-built characters gave the game its own identity — serious brush strokes, but playful heroes.',
+        { h: 'Making every hit feel good' },
+        {
+          list: [
+            'Anime-coloured ink splashes on every hit instead of plain black strokes',
+            'Heroes with their own combos, effects and sound effects',
+            'More enemy types so every wave asks for something different',
+            'A big Japanese-style KO screen after each wave, with calm Japanese background music',
+          ],
+        },
+        { h: 'Built for players worldwide' },
+        'The look stays Japanese, but every word on screen is in English so the game is easy to pick up anywhere. The game is live on web portals and I’m still adding heroes, enemies and polish.',
+      ],
+    },
+    {
+      slug: 'tiny-dungeon-keeper-heroes-that-learn',
+      date: '2026-10-30',
+      title: 'Tiny Dungeon Keeper: Heroes That Learn',
+      thumbnail: 'assets/img/games/tiny-dungeon-keeper',
+      excerpt:
+        'What happens when the heroes in a trap game remember what killed them? A look at the learning brain behind Tiny Dungeon Keeper.',
+      body: [
+        'In most platformers you are the hero. In Tiny Dungeon Keeper you are the monster on the castle, building a level full of traps to stop crowds of heroes from reaching your gold.',
+        { h: 'The twist' },
+        'The heroes share a learning brain. Every hero that falls to a trap teaches the rest of the crowd how to beat it — jump it, wait for it, or sprint past. A trap layout that works on the first wave will not work forever, so you keep changing your plan.',
+        { h: 'What’s in the game so far' },
+        {
+          list: [
+            '17 traps, including mid-air spike balls and fire and ice cannons',
+            'Crowds of up to 200 heroes at once',
+            '7 levels across a dungeon world and a sunny overworld',
+            'A heatmap and wave reports so you can see where heroes fall',
+          ],
+        },
+        'Getting 200 learning heroes to run smoothly in a browser took a lot of profiling. The game is still in development, and touch controls and cloud saves are already in.',
+      ],
+    },
+    {
+      slug: 'one-game-many-web-portals',
+      date: '2026-10-15',
+      title: 'One Game, Many Web Portals',
+      thumbnail: 'assets/img/devlog/ui-polish',
+      excerpt:
+        'Shipping HTML5 games to CrazyGames, GameDistribution, Playgama, Yandex and more — and why every portal needs its own build.',
+      body: [
+        'One of the best things about HTML5 games is that they can run anywhere. The tricky part is that every web game portal wants things done a little differently.',
+        { h: 'Every portal has its own rules' },
+        {
+          list: [
+            'Each portal has its own SDK for ads, game start and pause events',
+            'Some portals handle saves and language for you, others expect the game to do it',
+            'Rules about external links, loading time and file size are different on each site',
+            'Ads must pause the game and mute the sound, every time',
+          ],
+        },
+        { h: 'How I handle it' },
+        'I keep one source version of each game and generate a separate build per portal — CrazyGames, GameDistribution, Playgama, Yandex, Y8, Newgrounds, a self-hosted build for this website and more. Each build only includes the SDK that portal needs.',
+        { h: 'Lessons so far' },
+        'Test on real phones early, keep the first load small, and read each portal’s requirements before submitting — a rejected build costs more time than a careful checklist. Every game on this site is playable in the browser, so give one a try.',
+      ],
+    },
+    {
       slug: 'ui-polish-and-small-fixes',
       date: '2026-09-18',
       title: 'UI Polish & Small Fixes',
