@@ -3314,3 +3314,29 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .game-card__video { display: none; }
 }
+
+.game-page__shot--portrait {
+  display: flex;
+  justify-content: center;
+  background: var(--navy);
+  border-radius: var(--radius-lg, 20px);
+  padding: 16px 0;
+}
+.game-page__shot--portrait video {
+  width: auto;
+  height: min(78vh, 720px);
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+}
+.game-page__screens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+.game-page__screens img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+}

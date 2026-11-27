@@ -720,8 +720,15 @@ function gamePage(g) {
     <div class="game-page__main">
       ${
         g.video
-          ? `<figure class="game-page__shot game-page__shot--video reveal"><video src="${r}${g.video}" poster="${r}${g.image}-1280.webp" controls muted loop playsinline preload="metadata" aria-label="${esc(g.title)} gameplay trailer"></video></figure>`
+          ? `<figure class="game-page__shot game-page__shot--video${g.videoPortrait ? ' game-page__shot--portrait' : ''} reveal"><video src="${r}${g.video}" poster="${r}${g.videoPoster || `${g.image}-1280.webp`}" controls muted loop playsinline preload="metadata" aria-label="${esc(g.title)} gameplay trailer"></video></figure>`
           : `<figure class="game-page__shot reveal">${picture(r, g.image, g.imageAlt || g.title, { sizes: '(min-width: 1024px) 60vw, 100vw' })}</figure>`
+      }
+      ${
+        g.screens?.length
+          ? `<div class="game-page__screens reveal">${g.screens
+              .map((sc) => `<img src="${r}${sc.src}" alt="${esc(sc.alt || g.title)}" width="540" height="900" loading="lazy" decoding="async">`)
+              .join('')}</div>`
+          : ''
       }
       <section class="prose reveal" aria-labelledby="about-game">
         <h2 id="about-game">About the game</h2>

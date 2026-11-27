@@ -123,26 +123,41 @@ export default {
       ],
       platforms: ['Web'],
       engine: 'HTML5',
-      links: { play: '', googlePlay: '' },
+      links: { play: 'https://playgama.com/game/ink-brick-ronin?clid=p_8b659f61-5d9b-4d3d-a435-bfe6058c97ad', googlePlay: '' },
     },
     {
       slug: 'cat-war',
       title: 'Cat War',
-      tags: ['Action', 'Strategy', 'Casual'],
+      tags: ['Runner', 'Shooter', 'Merge'],
       status: 'development',
       // nowBuilding: shown in the homepage "Now building" spotlight and the About "Currently building" chip.
       nowBuilding: true,
       image: 'assets/img/games/cat-war',
-      imageAlt: 'Cat War teaser art: two armed cat silhouettes facing off in front of a setting sun',
-      description:
-        'A new cat battle game, currently in development. More details and screenshots coming soon.',
-      about: [
-        'Cat War is the game I am building right now. It is still early, so the art, mechanics and name may all change as it takes shape.',
-        'Follow the devlog for progress updates and the first look at gameplay.',
+      imageAlt: 'Cat War screenshots: the merge board, the squad running down a road shooting zombie cats, and the Heroes screen',
+      // Portrait gameplay video (MP4, no audio) shown on the game page.
+      video: 'assets/video/cat-war-gameplay.mp4',
+      videoPortrait: true,
+      videoPoster: 'assets/img/games/cat-war-poster.webp',
+      screens: [
+        { src: 'assets/img/games/cat-war-shot-1.webp', alt: 'Merge board with cat soldiers, Battle button and Slot, Cat and Income upgrades' },
+        { src: 'assets/img/games/cat-war-shot-2.webp', alt: 'The cat squad running down a seaside road towards a horde of zombie cats' },
+        { src: 'assets/img/games/cat-war-shot-3.webp', alt: 'The squad blasting zombie cats while a zombie cat king waits ahead' },
+        { src: 'assets/img/games/cat-war-shot-4.webp', alt: 'Heroes screen showing Cat Girl, an Epic hero with HP, ATK and DEF stats' },
       ],
-      features: [],
-      platforms: ['Web'],
-      engine: 'HTML5',
+      description:
+        'Merge your cat soldiers, then lead the squad down the road and blast through hordes of zombie cats and their king.',
+      about: [
+        'Cat War is a merge + runner shooter for mobile. Before each battle you build your army on a merge board: buy cats, merge two of the same level into a stronger one and fill your slots.',
+        'Then hit Battle. Your squad runs down the road firing at everything in front of it, smashing upgrade gates for more power and cutting through waves of zombie cats before facing the zombie cat king at the finish.',
+        'Heroes lead the squad. Each hero has a rarity and their own HP, ATK and DEF, and can be levelled up between runs. The game is in active development.',
+      ],
+      features: [
+        'Merge board: combine cat soldiers into stronger units before every battle',
+        'Runner-shooter battles against huge hordes of zombie cats and a boss at the finish',
+        'Heroes with rarities, stats and upgrades, led by the Epic Cat Girl',
+        'Slot, Cat and Income upgrades to grow your army between runs',
+      ],
+      platforms: ['Mobile'],
       links: { play: '', googlePlay: '' },
     },
     {
@@ -339,7 +354,7 @@ export default {
           ],
         },
         { h: 'Built for players worldwide' },
-        'The look stays Japanese, but every word on screen is in English so the game is easy to pick up anywhere. The game is live on web portals and I’m still adding heroes, enemies and polish.',
+        'The look stays Japanese, but every word on screen is in English so the game is easy to pick up anywhere. The game is live on Playgama and I’m still adding heroes, enemies and polish.',
       ],
     },
     {
