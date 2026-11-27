@@ -374,6 +374,7 @@ function gameCard(g, r = '') {
     ${picture(r, g.image, g.imageAlt || g.title, {
       sizes: featured ? '(min-width: 1024px) 60vw, 100vw' : '(min-width: 760px) 50vw, 100vw',
     })}
+    ${featured && g.video ? `<video class="game-card__video" src="${r}${g.video}" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>` : ''}
     <div class="game-card__shade" aria-hidden="true"></div>
     ${statusBadge(g.status)}
   </div>
@@ -717,7 +718,11 @@ function gamePage(g) {
   </header>
   <div class="container game-page__grid">
     <div class="game-page__main">
-      <figure class="game-page__shot reveal">${picture(r, g.image, g.imageAlt || g.title, { sizes: '(min-width: 1024px) 60vw, 100vw' })}</figure>
+      ${
+        g.video
+          ? `<figure class="game-page__shot game-page__shot--video reveal"><video src="${r}${g.video}" poster="${r}${g.image}-1280.webp" controls muted loop playsinline preload="metadata" aria-label="${esc(g.title)} gameplay trailer"></video></figure>`
+          : `<figure class="game-page__shot reveal">${picture(r, g.image, g.imageAlt || g.title, { sizes: '(min-width: 1024px) 60vw, 100vw' })}</figure>`
+      }
       <section class="prose reveal" aria-labelledby="about-game">
         <h2 id="about-game">About the game</h2>
         ${(g.about || [g.description]).map((p) => `<p>${esc(p)}</p>`).join('\n        ')}

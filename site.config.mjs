@@ -106,7 +106,9 @@ export default {
       featured: true,
       image: 'assets/img/games/ink-brick-ronin',
       imageAlt:
-        'Ink Brick Ronin key art: a blocky ronin with a katana in front of a red sun and ink-wash mountains',
+        'Ink Brick Ronin 2.0 key art: a blocky ronin in a red headband slashing a flaming katana through a crowd of brick ninjas beneath a red torii gate',
+      // Gameplay trailer (MP4, no audio): plays on the featured card and the game page.
+      video: 'assets/video/ink-brick-ronin-trailer.mp4',
       description:
         'Fast, flashy ink-wash combat: slice through waves of blocky enemies with anime-style heroes, combos and ink VFX.',
       about: [
