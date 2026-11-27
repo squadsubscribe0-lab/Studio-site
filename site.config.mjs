@@ -129,15 +129,15 @@ export default {
       slug: 'arrow-clash',
       title: 'Arrow Clash',
       tags: ['Puzzle', 'Strategy', 'Casual'],
-      status: 'testing',
+      status: 'live',
       image: 'assets/img/games/arrow-clash',
       imageAlt:
         'Arrow Clash: the app icon of a knight with a shield and three colourful arrows, next to two in-game screens of the castle lobby',
       description:
-        'Free the arrows, build your army: solve an arrow-maze puzzle, then send the troops you earned into lane battles. Now in testing on Android.',
+        'Free the arrows, build your army: solve an arrow-maze puzzle, then send the troops you earned into lane battles. Out now on Google Play.',
       about: [
         'Arrow Clash mixes two ideas that fit together well: a satisfying arrow-maze puzzle and a lane-defence army battler. Clear the arrows in the right order to build your army, then watch it march into battle.',
-        'The game is currently in testing on Google Play, so things are still being tuned — levels, balance and the look of the troops are all changing from build to build.',
+        'Arrow Clash is out now on Google Play for Android, published under Imagine World Studios. Download it free and start building your army.',
       ],
       features: [
         'Arrow-maze puzzle boards where the order of your taps matters',
@@ -148,7 +148,7 @@ export default {
       ],
       platforms: ['Android'],
       engine: 'Unity',
-      links: {},
+      links: { play: '', googlePlay: 'https://play.google.com/store/apps/details?id=com.ArrowClash.ArrowClash' },
     },
     {
       slug: 'idle-shape-shooter',
