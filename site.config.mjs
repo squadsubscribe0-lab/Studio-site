@@ -124,6 +124,26 @@ export default {
       links: { play: '', googlePlay: '' },
     },
     {
+      slug: 'cat-war',
+      title: 'Cat War',
+      tags: ['Action', 'Strategy', 'Casual'],
+      status: 'development',
+      // nowBuilding: shown in the homepage "Now building" spotlight and the About "Currently building" chip.
+      nowBuilding: true,
+      image: 'assets/img/games/cat-war',
+      imageAlt: 'Cat War teaser art: two armed cat silhouettes facing off in front of a setting sun',
+      description:
+        'A new cat battle game, currently in development. More details and screenshots coming soon.',
+      about: [
+        'Cat War is the game I am building right now. It is still early, so the art, mechanics and name may all change as it takes shape.',
+        'Follow the devlog for progress updates and the first look at gameplay.',
+      ],
+      features: [],
+      platforms: ['Web'],
+      engine: 'HTML5',
+      links: { play: '', googlePlay: '' },
+    },
+    {
       slug: 'tiny-dungeon-keeper',
       title: 'Tiny Dungeon Keeper',
       tags: ['Strategy', 'Tower Defense', 'Casual'],

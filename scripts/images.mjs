@@ -31,6 +31,7 @@ const JOBS = [
   { name: 'casual-project', out: 'assets/img/games/casual-project', svg: art.casualProject, w: 1280, h: 800 },
   { name: 'hypercasual-project', out: 'assets/img/games/hypercasual-project', svg: art.hypercasualProject, w: 1280, h: 800 },
   { name: 'ink-brick-ronin', out: 'assets/img/games/ink-brick-ronin', svg: art.casualProject, w: 1280, h: 800 },
+  { name: 'cat-war', out: 'assets/img/games/cat-war', svg: art.casualProject, w: 1280, h: 800 },
   { name: 'developer-desk', out: 'assets/img/about/developer-desk', svg: art.developerDesk, w: 1024, h: 1280 },
   { name: 'devlog-new-idea', out: 'assets/img/devlog/new-idea', svg: art.devlogNewIdea, w: 1280, h: 800 },
   { name: 'devlog-performance', out: 'assets/img/devlog/performance', svg: art.devlogPerformance, w: 1280, h: 800 },

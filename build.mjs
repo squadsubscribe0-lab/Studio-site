@@ -332,7 +332,7 @@ function floater(shape, cls, depth) {
 }
 
 function hero() {
-  const featured = games.find((g) => g.featured) || games[0];
+  const featured = games.find((g) => g.nowBuilding) || games.find((g) => g.featured) || games[0];
   return `<section class="hero" id="top" aria-labelledby="hero-title">
   ${heroScene()}
   <div class="container hero__content" data-hero-content>
@@ -482,7 +482,7 @@ const DISCIPLINES = [
 ];
 
 function aboutSection() {
-  const building = games.find((g) => g.status === 'development') || games.find((g) => g.status !== 'live');
+  const building = games.find((g) => g.nowBuilding) || games.find((g) => g.status === 'development') || games.find((g) => g.status !== 'live');
   return `<section class="section about" id="about" aria-labelledby="about-title">
   <div class="container about__grid">
     <div class="about__visual reveal reveal--left">
