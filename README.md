@@ -84,3 +84,9 @@ npm run dev      # builds, then serves on http://localhost:5173
 
 ## Deploying on GitHub Pages
 In the repository, go to Settings → Pages and choose **Deploy from a branch**, then select your branch and the `/ (root)` folder. The default `siteUrl` already points at `https://squadsubscribe0-lab.github.io/Studio-site`.
+
+### YouTube Playables builds (`yt/`)
+`yt/<slug>/` holds each game's YouTube Playables build (SDK, cloud save, pause/resume, YouTube ads,
+no outside connections), served at `…/Studio-site/yt/<slug>/`. They are made with
+`_youtube/make_build.py` on the `main` branch (see `_youtube/README.md` there).
+`npm run games` does not touch `yt/`.
