@@ -22,6 +22,7 @@ const PORTALS = {
   y8:               { head:['<script src="https://cdn.y8.com/minimal-sdk/2-0/y8.min.js" async></script>'], vendor:['peerjs.min.js'] },
   yandex:           { head:['<script src="/sdk.js"></script>'], vendor:[] },
   selfhost:         { head:[], vendor:['peerjs.min.js'] },
+  youtube:          { head:['<script src="https://www.youtube.com/game_api/v1"></script>'], vendor:[] },   // YouTube Playables: SDK first, no outside connections
   standalone:       { head:[], vendor:['peerjs.min.js'], inline:true }   // one single index.html, everything inlined
 };
 

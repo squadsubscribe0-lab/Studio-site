@@ -38,6 +38,7 @@ and each file in `src/platforms/` maps that interface to one portal's SDK.
 | playgama | Bridge interstitial | Bridge rewarded | yes | localStorage | add `playgama-bridge-config.json` (make it on the Playgama Bridge config page) next to index.html |
 | y8 | showAd next | showAd reward | yes | localStorage | `Y8_APP_ID`, `Y8_GAME_ID` in `src/platforms/y8.js` |
 | yandex | fullscreen adv | rewarded video | **off** (external connections) | Yandex player data + localStorage | nothing; add Russian text if Yandex moderation asks for it |
+| youtube | requestInterstitialAd | requestRewardedAd | **off** (Playables allows no outside connections) | ytgame saveData / loadData | nothing |
 | selfhost | none | no | yes | localStorage | nothing |
 | standalone | none | no | yes | localStorage | nothing (single index.html, everything inlined) |
 
