@@ -13,6 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKIP = {'.git', '.claude', '.impeccable', 'node_modules', 'youtube-playables', 'marketing', 'store-assets',
         'store', 'videos', 'tools', 'server', '__MACOSX'}
 SKIP_EXT = ('.zip', '.md', '.txt', '.psd', '.blend', '.mp4', '.mov')
+PG_TAGS = ('<script src="playgama-bridge.js"></script>\n'
+           '<script src="pg-boot.js"></script>\n')
 HEAD_TAGS = ('<script src="https://www.youtube.com/game_api/v1"></script>\n'
              '<script src="playables-boot.js"></script>\n')
 
@@ -34,7 +36,7 @@ def external(url):
     return bool(re.match(r'(?i)(https?:)?//', url)) and 'youtube.com' not in url
 
 
-def transform(html, hide=''):
+def transform(html, hide='', head_tags=None):
     # drop other portals' SDKs and any other remote script
     def drop_remote(m):
         src = re.search(r'''src\s*=\s*["']([^"']+)''', m.group(1))
@@ -80,7 +82,7 @@ def transform(html, hide=''):
     extra = ''
     if hide:   # online-play buttons: Playables allows no outside connections
         extra = '<style>%s{display:none!important}</style>\n' % hide
-    return html[:i] + '\n' + HEAD_TAGS + extra + html[i:]
+    return html[:i] + '\n' + (head_tags or HEAD_TAGS) + extra + html[i:]
 
 
 def main():
@@ -88,6 +90,7 @@ def main():
     ap.add_argument('src'); ap.add_argument('out')
     ap.add_argument('--entry', default='index.html')
     ap.add_argument('--exclude', nargs='*', default=[])
+    ap.add_argument('--playgama', action='store_true', help='Playgama Bridge build instead of YouTube')
     ap.add_argument('--hide', default='', help='CSS selector of online-only buttons to hide')
     a = ap.parse_args()
     if os.path.exists(a.out):
@@ -96,12 +99,17 @@ def main():
     entry = os.path.join(a.out, a.entry)
     with open(entry, encoding='utf-8') as fh:
         html = fh.read()
-    html = transform(html, a.hide)
+    html = transform(html, a.hide, PG_TAGS if a.playgama else None)
     with open(os.path.join(a.out, 'index.html'), 'w', encoding='utf-8') as fh:
         fh.write(html)
     if a.entry != 'index.html':
         os.remove(entry)
-    shutil.copy2(os.path.join(HERE, 'playables-boot.js'), os.path.join(a.out, 'playables-boot.js'))
+    if a.playgama:
+        pg = os.path.join(HERE, '..', '_playgama')
+        for f in ('pg-boot.js', 'playgama-bridge.js', 'playgama-bridge.LICENSE.txt', 'playgama-bridge-config.json'):
+            shutil.copy2(os.path.join(pg, f), os.path.join(a.out, f))
+    else:
+        shutil.copy2(os.path.join(HERE, 'playables-boot.js'), os.path.join(a.out, 'playables-boot.js'))
     size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(a.out) for f in fs)
     print('%-55s %6.1f MB' % (a.out, size / 1048576))
 
