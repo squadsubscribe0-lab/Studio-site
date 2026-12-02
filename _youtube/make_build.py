@@ -13,6 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKIP = {'.git', '.claude', '.impeccable', 'node_modules', 'youtube-playables', 'marketing', 'store-assets',
         'store', 'videos', 'tools', 'server', '__MACOSX'}
 SKIP_EXT = ('.zip', '.md', '.txt', '.psd', '.blend', '.mp4', '.mov')
+GP_TAGS = ('<script src="https://integration.gamepix.com/sdk/v3/gamepix.sdk.js"></script>\n'
+           '<script src="gp-boot.js"></script>\n')
 PG_TAGS = ('<script src="playgama-bridge.js"></script>\n'
            '<script src="pg-boot.js"></script>\n')
 HEAD_TAGS = ('<script src="https://www.youtube.com/game_api/v1"></script>\n'
@@ -33,7 +35,7 @@ def copy_tree(src, dst, excludes):
 
 
 def external(url):
-    return bool(re.match(r'(?i)(https?:)?//', url)) and 'youtube.com' not in url
+    return bool(re.match(r'(?i)(https?:)?//', url)) and 'youtube.com' not in url and 'gamepix.com' not in url
 
 
 def transform(html, hide='', head_tags=None):
@@ -90,6 +92,7 @@ def main():
     ap.add_argument('src'); ap.add_argument('out')
     ap.add_argument('--entry', default='index.html')
     ap.add_argument('--exclude', nargs='*', default=[])
+    ap.add_argument('--gamepix', action='store_true', help='GamePix build instead of YouTube')
     ap.add_argument('--playgama', action='store_true', help='Playgama Bridge build instead of YouTube')
     ap.add_argument('--hide', default='', help='CSS selector of online-only buttons to hide')
     a = ap.parse_args()
@@ -99,12 +102,14 @@ def main():
     entry = os.path.join(a.out, a.entry)
     with open(entry, encoding='utf-8') as fh:
         html = fh.read()
-    html = transform(html, a.hide, PG_TAGS if a.playgama else None)
+    html = transform(html, a.hide, PG_TAGS if a.playgama else GP_TAGS if a.gamepix else None)
     with open(os.path.join(a.out, 'index.html'), 'w', encoding='utf-8') as fh:
         fh.write(html)
     if a.entry != 'index.html':
         os.remove(entry)
-    if a.playgama:
+    if a.gamepix:
+        shutil.copy2(os.path.join(HERE, '..', '_gamepix', 'gp-boot.js'), os.path.join(a.out, 'gp-boot.js'))
+    elif a.playgama:
         pg = os.path.join(HERE, '..', '_playgama')
         for f in ('pg-boot.js', 'playgama-bridge.js', 'playgama-bridge.LICENSE.txt', 'playgama-bridge-config.json'):
             shutil.copy2(os.path.join(pg, f), os.path.join(a.out, f))
