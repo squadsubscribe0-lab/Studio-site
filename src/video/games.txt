@@ -77,3 +77,8 @@ Dune Devourer
 url: play/dune-devourer/
 tags: Action, Arcade
 Rule the desert as a giant sand worm: burst out of the dunes, swallow zombie hordes and grow bigger with every bite.
+
+Finger Rail Rush
+url: play/finger-rail-rush/
+tags: Runner, 3D, Arcade
+Run your fingers up escalator handrails through toy-store floors, wall rides and skate tricks.
