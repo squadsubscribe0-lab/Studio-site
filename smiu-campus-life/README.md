@@ -15,4 +15,4 @@ Conversations here use the game's built-in dialogue system. There is no online A
 Any static server works, for example `python3 -m http.server`, then open `http://localhost:8000`.
 
 ## Notes
-Unofficial student project, not endorsed by the university. Characters, classes and prices are fictional, and room interiors are approximate. Positions measured on Esri World Imagery and checked against OpenStreetMap (ODbL).
+Unofficial fan project, not endorsed by the university. Characters, classes and prices are fictional, and room interiors are approximate. Positions measured on Esri World Imagery and checked against OpenStreetMap (ODbL).
