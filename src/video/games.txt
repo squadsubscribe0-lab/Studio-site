@@ -82,3 +82,8 @@ Finger Rail Rush
 url: play/finger-rail-rush/
 tags: Runner, 3D, Arcade
 Run your fingers up escalator handrails through toy-store floors, wall rides and skate tricks.
+
+SMIU Campus Life
+url: play/smiu-campus-life/
+tags: Open world, 3D, Simulation
+Walk the SMIU Karachi campus in 3D, attend classes, play cricket and meet students who follow their own timetables.
