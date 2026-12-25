@@ -79,25 +79,35 @@ export async function loadWorld(scene, onProgress) {
 export function kitObject(name) { const g = new THREE.Group(); for (const p of W.kit[name]) { const m = new THREE.Mesh(p.geo, p.mat); m.castShadow = true; m.receiveShadow = true; g.add(m); } return g; }
 
 // ---------- instancing in 45 m cells so far cells and small props can be dropped ----------
-const SMALL = { tabletchair: 45, chair: 45, pc: 45, audseat: 45, shelf: 50, rtable: 45, case: 45, plinth: 50, fan: 45, fanblades: 45, tube: 45, board: 45, camera: 45, softbox: 45, desk: 45, ctable: 70, pchair: 70, noticeboard: 60, pot_fern: 75, pot_bush: 75, pot_palm: 85, flowers: 55, hedge: 90, bin: 70, bench: 80, roundbench: 80, bike: 90, wicket: 90, ac: 110, louvre: 140, merlon: 190, gothic: 170, mwin: 260 };
+const SMALL = { tabletchair: 24, chair: 24, pc: 24, audseat: 24, shelf: 28, rtable: 24, case: 24, plinth: 28, fan: 24, fanblades: 24, tube: 24, board: 24, camera: 24, softbox: 24, desk: 28, ctable: 70, pchair: 70, noticeboard: 60, pot_fern: 75, pot_bush: 75, pot_palm: 85, flowers: 55, hedge: 90, bin: 70, bench: 80, roundbench: 80, bike: 90, wicket: 90, ac: 110, louvre: 140, merlon: 190, gothic: 170, mwin: 260 };
+const FAR = { tree_a: 1.5, tree_b: 1.7, tree_c: 1.3, palm: 0, up: .72, low_grille: .5, low_open: .4, bike: .5, bwall: .5, pot_fern: 0, pot_bush: 0, pot_palm: 0, car_w: .35, car_g: .35, car_r: .35, gothic: .3 };
+// far version of a part: small pieces are dropped, foliage keeps every third leaf card and enlarges it
+function lighten(geo, min, leaf) {
+  const P = geo.attributes.position, I = geo.index.array, n = P.count, up = new Int32Array(n), key = new Map(); for (let i = 0; i < n; i++) { const k = leaf ? i : Math.round(P.getX(i) * 900) + ',' + Math.round(P.getY(i) * 900) + ',' + Math.round(P.getZ(i) * 900); if (key.has(k)) up[i] = key.get(k); else { key.set(k, i); up[i] = i; } }
+  const root = i => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }; for (let i = 0; i < I.length; i += 3) { const a = root(I[i]), b = root(I[i + 1]), c = root(I[i + 2]); up[b] = a; up[root(c)] = root(a); }
+  const box = new Map(); for (let i = 0; i < n; i++) { const r = root(i); let b = box.get(r); if (!b) box.set(r, b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9, box.size]); const v = [P.getX(i), P.getY(i), P.getZ(i)]; for (let j = 0; j < 3; j++) { b[j] = Math.min(b[j], v[j]); b[j + 3] = Math.max(b[j + 3], v[j]); } }
+  const keep = b => leaf ? b[6] % 3 === 0 : Math.max(b[3] - b[0], b[4] - b[1], b[5] - b[2]) >= min, out = []; for (let i = 0; i < I.length; i += 3) if (keep(box.get(root(I[i])))) out.push(I[i], I[i + 1], I[i + 2]);
+  const g = geo.clone(); g.setIndex(out); if (leaf) { const q = g.attributes.position; for (let i = 0; i < n; i++) { const b = box.get(root(i)); if (keep(b)) q.setXYZ(i, ...[0, 1, 2].map(j => { const c = (b[j] + b[j + 3]) / 2; return c + ([P.getX(i), P.getY(i), P.getZ(i)][j] - c) * 1.62; })); } } return g;
+}
 const chunks = []; const dummy = new THREE.Object3D(); W.fans = [];
 function buildInstances(inst) {
   for (const [k, list] of Object.entries(inst)) {
     if (!W.kit[k]) { console.warn('no kit', k); continue; }
     const cells = {}; for (const a of list) (cells[Math.floor(a[0] / 45) + ',' + Math.floor(a[2] / 45) + (a[1] > 4 && SMALL[k] ? 'u' : '')] ||= []).push(a);
     for (const c of Object.values(cells)) {
-      let cx = 0, cz = 0; const g = new THREE.Group(); for (const a of c) { cx += a[0] / c.length; cz += a[2] / c.length; }
-      for (const p of W.kit[k]) {
-        const im = new THREE.InstancedMesh(p.geo, p.mat, c.length);
+      let cx = 0, cz = 0; for (const a of c) { cx += a[0] / c.length; cz += a[2] / c.length; }
+      const make = far => { const g = new THREE.Group(); for (const p of W.kit[k]) {
+        const geo = far ? p.far ??= lighten(p.geo, FAR[k], /^leaf/.test(Object.keys(M).find(m => M[m] === p.mat))) : p.geo; if (!geo.index.count) continue;
+        const im = new THREE.InstancedMesh(geo, p.mat, c.length);
         c.forEach((a, i) => { dummy.position.set(a[0], a[1], a[2]); dummy.rotation.set(0, a[3], 0); dummy.scale.set(a[4], a[5], a[6]); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
         im.castShadow = !['fan', 'tube', 'flowers', 'mwin', 'louvre', 'pc'].includes(k) && p.mat !== M.glass; im.receiveShadow = true; im.computeBoundingSphere(); im.matrixAutoUpdate = false; g.add(im);
         if (k === 'fanblades') W.fans.push({ im, c });
       }
-      g.matrixAutoUpdate = false; W.scene.add(g); chunks.push({ g, cx, cz, r: SMALL[k] || 1e9 });
+      g.matrixAutoUpdate = false; W.scene.add(g); return g; }; chunks.push({ g: make(false), f: k in FAR ? make(true) : null, cx, cz, r: SMALL[k] || 1e9 });
     }
   }
 }
-export function cullChunks(p, scale) { for (const c of chunks) { const d = Math.hypot(c.cx - p.x, c.cz - p.z); c.g.visible = d < (c.r + 24) * scale; } }
+export function cullChunks(p, scale) { for (const c of chunks) { const d = Math.hypot(c.cx - p.x, c.cz - p.z); const on = d < (c.r + 24) * scale, near = !c.f || d < 22 + 20 * scale; c.g.visible = on && near; if (c.f) c.f.visible = on && !near; } for (const s of signs) { const q = s.userData.w ||= s.getWorldPosition(new THREE.Vector3()); s.visible = Math.hypot(q.x - p.x, q.z - p.z) < s.userData.r * scale; } }
 
 // ---------- collision ----------
 const HS = 6, hash = new Map();
@@ -117,11 +127,12 @@ export function resolve(p, r, y, h = 1.6) {
 export function solidAt(x, y, z, pad = .12) { for (const c of near(x, z)) { if (y < c[5] || y > c[6]) continue; const dx = x - c[0], dz = z - c[1]; if (Math.abs(dx * c.c - dz * c.s) < c[2] + pad && Math.abs(dx * c.s + dz * c.c) < c[3] + pad) return true; } return false; }
 
 // ---------- signs ----------
+const signs = []; let signGeo, faceGeo;
 export function sign(lines, x, y, z, ry, w, h, o = {}) {
   const c = document.createElement('canvas'); const s = Math.min(256, 1400 / w); c.width = w * s; c.height = h * s; const g = c.getContext('2d'); g.fillStyle = o.bg || '#173f7c'; g.fillRect(0, 0, c.width, c.height); g.strokeStyle = o.line || o.fg || '#fff'; g.lineWidth = s * .015; const q = s * .04; if (!o.plain) g.strokeRect(q, q, c.width - 2 * q, c.height - 2 * q);
   g.fillStyle = o.fg || '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; const L = [].concat(lines); const total = L.reduce((a, t) => a + (t.s || 1), 0); let yy = (c.height - c.height * .8) / 2;
   for (const t of L) { const hh = c.height * .8 * (t.s || 1) / total; let fs = hh * .78; g.font = `${t.w || 700} ${fs}px ${t.f || 'Marcellus, Georgia, serif'}`; const mw = g.measureText(t.t).width; if (mw > c.width * .9) { fs *= c.width * .9 / mw; g.font = `${t.w || 700} ${fs}px ${t.f || 'Marcellus, Georgia, serif'}`; } if (t.c) g.fillStyle = t.c; g.fillText(t.t, c.width / 2, yy + hh / 2); g.fillStyle = o.fg || '#fff'; yy += hh; }
-  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, .06), [0, 0, 0, 0, 1, 0].map(i => i ? new THREE.MeshStandardMaterial({ map: tx, roughness: .5, emissive: o.glow ? 0xffffff : 0, emissiveMap: o.glow ? tx : null, emissiveIntensity: o.glow || 0 }) : M.steel)); m.position.set(x, y, z); m.rotation.y = ry; m.castShadow = true; W.scene.add(m); return m;
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; const m = new THREE.Mesh(signGeo ||= new THREE.BoxGeometry(1, 1, .06), M.steel); m.scale.set(w, h, 1); const f = new THREE.Mesh(faceGeo ||= new THREE.PlaneGeometry(1, 1).translate(0, 0, .0315), new THREE.MeshStandardMaterial({ map: tx, roughness: .5, emissive: o.glow ? 0xffffff : 0, emissiveMap: o.glow ? tx : null, emissiveIntensity: o.glow || 0 })); f.receiveShadow = true; m.add(f); m.userData.r = Math.min(260, 34 + 24 * w * Math.sqrt(h)); signs.push(m); m.position.set(x, y, z); m.rotation.y = ry; m.castShadow = true; W.scene.add(m); return m;
 }
 function buildSigns() {
   const P = Math.PI, A = 16 * P / 180, TR = P - A, ivory = { bg: '#e9d9ae', fg: '#5a1f22' }, green = { bg: '#123f31', fg: '#f6e7bd' }, tan = { bg: '#d8bd86', fg: '#4a3423', plain: 1 };
