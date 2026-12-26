@@ -19,3 +19,7 @@ Any static server works, for example `python3 -m http.server`, then open `http:/
 
 ## Notes
 Unofficial fan project, not endorsed by the university. Characters, classes and prices are fictional, and room interiors are approximate. Positions measured on Esri World Imagery and checked against OpenStreetMap (ODbL).
+
+## Copyright
+
+(c) 2026 Muhammad Huzaifa. All rights reserved. The code here is a minified build. See `LICENSE.txt`.
