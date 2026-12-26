@@ -1,0 +1,14 @@
+CEGA Karachi 3D
+Copyright (c) 2026 Muhammad Huzaifa. All rights reserved.
+
+You may play this game in a browser at its official link and share that link.
+Without written permission from the copyright holder you may not copy, modify,
+re-host, redistribute or sell the game, its code, 3D models or textures.
+
+This notice does not limit rights given by law or by the GitHub Terms of Service.
+
+Not covered by this notice:
+- three.js and other third-party libraries and fonts, which keep their own licenses.
+- The names of CEGA, NED University of Engineering and Technology and the partner
+  organisations shown on the reception wall, which belong to their owners. This is an
+  unofficial project and is not endorsed by any of them.
