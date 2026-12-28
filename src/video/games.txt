@@ -87,3 +87,13 @@ SMIU Campus Life
 url: play/smiu-campus-life/
 tags: Open world, 3D, Simulation
 Walk the SMIU Karachi campus in 3D, attend classes, play cricket and meet students who follow their own timetables.
+
+Snipe & Tame
+url: play/snipe-and-tame/
+tags: Action, 3D, Tycoon
+Tame wild creatures with darts, carry them home before the storm hits and grow your ranch.
+
+Timber Hatch
+url: play/timber-hatch/
+tags: Simulation, 3D, Pets
+Chop trees, catch the eggs that fall from them and hatch pets that chop beside you.

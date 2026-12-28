@@ -36,6 +36,8 @@ export const GAMES = [
   { slug: 'dune-devourer', from: 'dune-devourer' },
   { slug: 'finger-rail-rush', from: 'finger-rail-rush' },
   { slug: 'smiu-campus-life', from: 'smiu-campus-life' },
+  { slug: 'snipe-and-tame', from: 'snipe-and-tame', skip: ['README.md'] },
+  { slug: 'timber-hatch', from: 'timber-hatch', skip: ['README.md'] },
   { slug: 'tiny-dungeon-keeper', from: 'tiny-dungeon-keeper', skip: ['art', 'marketing', 'dist', 'build.mjs', 'platforms.cjs'] },
 ];
 

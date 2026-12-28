@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Snipe &amp; Tame</title>
+<meta name="claude:search" content="Snipe and Tame, a blocky 3D browser game: snipe wild pals with tame darts, carry them home before the Glitch Storm, build an income base, upgrade and rebirth.">
+<meta name="description" content="Tame wild creatures with darts, carry them home before the storm and grow your ranch in this free 3D browser game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2b2350">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="touchzone"></div>
+<div id="stick"><div id="knob"></div></div>
+
+<div id="hud" class="hidden">
+  <div id="corebar"><button id="pausebtn" class="core" aria-label="Menu"><span class="ico burger"></span></button><button class="core" data-open="help" aria-label="How to play"><span class="ico qmark"></span></button></div>
+  <div id="topleft">
+    <div class="pill coins"><span class="ico coin cbig"></span><b id="coins">0</b><small id="income">+0/s</small><button class="plus" data-open="shop" aria-label="Shop">+</button></div>
+    <div class="pill bank" id="bankpill"><span class="ico bankico"></span><span>Waiting at base: <b id="bank">0</b></span></div>
+    <div class="pill tiny" id="multpill"></div>
+  </div>
+  <div id="topcenter">
+    <div id="storm" class="pill storm"><span class="ico bolt"></span><span id="stormtxt">Glitch Storm in 1:00</span></div>
+    <div id="zonebanner"></div>
+  </div>
+  <div id="lstats"><div class="lh"><span>Leaderboard</span><span>Earns</span><span>Tamed</span></div><div id="lsrows"></div></div>
+  <div id="chat"><button id="chattoggle" aria-label="Chat"><span class="ico chati"></span></button><div id="chatlog"></div></div>
+  <div id="skillbar"></div>
+  <div id="quest" class="panel">
+    <div class="qhead"><span class="ribbon">QUEST</span><span id="qnum"></span></div>
+    <div id="qtext"></div>
+    <div class="bar"><i id="qbar"></i></div>
+    <div id="qreward"></div>
+  </div>
+  <div id="leftbtns">
+    <button class="side" data-open="shop"><span class="ico cart"></span><em>Shop</em><kbd>B</kbd></button>
+    <button class="side" data-open="pals"><span class="ico paw"></span><em>Pals</em><kbd>P</kbd></button>
+    <button class="side" data-open="index"><span class="ico book"></span><em>Index</em><kbd>I</kbd></button>
+    <button class="side" data-open="rebirth"><span class="ico star"></span><em>Rebirth</em></button>
+    <button class="side" id="warpbtn"><span class="ico warpi"></span><em>Warp</em><kbd>T</kbd></button>
+    <button class="side" data-open="settings"><span class="ico gear"></span><em>Settings</em></button>
+  </div>
+  <div id="rightbtns">
+    <button class="side gift" id="giftbtn"><span class="ico gifti"></span><em id="gifttxt">5:00</em></button>
+    <button class="side boost" id="boostbtn"><span class="ico x2"></span><em id="boosttxt">x2 Cash</em></button>
+    <button class="side daily" id="dailybtn" data-open="daily"><span class="ico dailyi"></span><em>Daily</em><kbd>J</kbd></button>
+    <button class="side clipb hidden" id="clipbtn"><span class="ico clipi"></span><em>Share clip</em></button>
+  </div>
+  <div id="titan"></div>
+  <div id="luckpill" class="hidden"><i class="sico luck"></i><span>10:00</span></div>
+  <div id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+  <div id="hitmark"><i></i><i></i><i></i><i></i></div>
+  <div id="scope"><div class="lens"><i class="h"></i><i class="v"></i><i class="r1"></i><i class="r2"></i></div><span id="zoomtxt">x2.5</span></div>
+  <div id="target" class="panel"></div>
+  <div id="prompt"></div>
+  <div id="bottom">
+    <div id="carry"></div>
+    <div id="ammo" class="panel"><div id="riflename"></div><div id="darts"></div><div class="bar reload"><i id="reloadbar"></i></div></div>
+  </div>
+  <div id="toasts"></div>
+  <div id="banner"></div>
+  <div id="floats"></div>
+  <div id="vignette"></div>
+  <div id="fps"></div>
+  <div id="touchbtns">
+    <button id="b-fire" class="tb fire"><span class="ico dart"></span></button>
+    <button id="b-scope" class="tb"><span class="ico scopei"></span></button>
+    <button id="b-jump" class="tb"><span class="ico up"></span></button>
+    <button id="b-reload" class="tb small"><span class="ico reloadi"></span></button>
+    <button id="b-act" class="tb act hidden">E</button>
+  </div>
+</div>
+
+<div id="modal" class="hidden"><div class="win"><div class="whead"><h2 id="mtitle"></h2><button class="x" id="mclose">&times;</button></div><div id="mtabs"></div><div id="mbody"></div></div></div>
+<div id="popup" class="hidden"></div>
+
+<div id="menu">
+  <div class="menubg"></div>
+  <div class="logo"><span>SNIPE</span><i>&amp;</i><span>TAME</span></div>
+  <div class="tag">Snipe wild pals. Carry them home. Beat the Glitch Storm.</div>
+  <div id="loading"><div class="bar"><i id="loadbar"></i></div><small id="loadtxt">Building the island...</small></div>
+  <div id="menubtns" class="hidden">
+    <button class="big green" id="playbtn">PLAY</button>
+    <button class="big blue" id="howbtn">HOW TO PLAY</button>
+    <button class="big grey" id="menuset">SETTINGS</button>
+  </div>
+  <div class="foot"><a href="#" id="creditslink">Credits</a></div>
+</div>
+
+<div id="coinfly"></div>
+<div id="lbTop" class="lb"></div><div id="lbBot" class="lb"></div>
+<button id="cineSkip" class="hidden">Click or tap to skip</button>
+<div id="iris" class="hidden"></div>
+
+<div id="rotate" class="hidden"><div class="ph"></div><b>Turn your phone sideways</b><span>Snipe &amp; Tame plays best in landscape.</span><button class="btn" id="rotok">Play anyway</button></div>
+
+<div id="clickhint" class="hidden">Click to aim. <small>(Esc frees the mouse)</small></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
