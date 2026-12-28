@@ -14,6 +14,7 @@ Everything here allows commercial use. CC0 needs no credit; the fonts and librar
 | three-mesh-bvh 0.10.1 | npm three-mesh-bvh | MIT | collisions |
 | PeerJS 1.5.5 | npm peerjs | MIT | connecting players browser to browser |
 | @noble/secp256k1 3.3.0 | npm @noble/secp256k1 | MIT | signing the short notes of the second way to meet |
+| @noble/ciphers 2.4.0 | npm @noble/ciphers | MIT | locking the game's messages when they pass through a public server |
 
 Licences are as stated in each package.
 
